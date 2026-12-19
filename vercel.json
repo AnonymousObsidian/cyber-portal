@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{static/**,server.py,db.py,storage.py,quizgen.py,content.py,content_ur.py}"
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index?route=$1" }
+  ],
+  "crons": [
+    { "path": "/api/cron/news", "schedule": "0 6 * * *" }
+  ]
+}

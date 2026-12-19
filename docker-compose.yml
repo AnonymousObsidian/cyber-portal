@@ -1,0 +1,39 @@
+# Online deployment: Caddy terminates HTTPS on 80/443 and proxies to the app.
+# The app's port is only exposed inside the Docker network, never on the host.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env          # must include DATABASE_URL (Supabase PostgreSQL)
+    environment:
+      DATA_DIR: /data
+      HOST: 0.0.0.0
+      PORT: "8000"
+      PRODUCTION: "1"
+      COOKIE_SECURE: "1"
+      TRUST_PROXY: "1"   # the app sits behind Caddy: rate limits use the real client address
+      CREATE_DEMO_STUDENT: "0"
+    volumes:
+      - portal-data:/data          # uploaded files survive restarts and rebuilds
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  portal-data:
+  caddy-data:
+  caddy-config:

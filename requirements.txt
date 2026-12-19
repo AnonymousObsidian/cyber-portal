@@ -1,0 +1,2 @@
+# PostgreSQL driver. The portal uses PostgreSQL (Supabase) only.
+psycopg[binary]>=3.1,<4

@@ -1,0 +1,11 @@
+data/
+backups/
+tests/
+scripts/
+.env
+.env.*
+__pycache__/
+*.pyc
+Dockerfile
+docker-compose.yml
+Caddyfile
